@@ -33,3 +33,41 @@ Create an evidence-based page for each adopted component:
 ### Architecture principle
 
 A technology choice is meaningful only when tied to a business or reliability requirement. Record that requirement with the decision.
+
+### The backstage crew 🎭
+
+Each component has one job. Understanding that job makes incidents less mysterious.
+
+| Component                     | Simple job                                                  | If it struggles                         |
+| ----------------------------- | ----------------------------------------------------------- | --------------------------------------- |
+| **Database**                  | Stores accounts, ledger records, orders, and history.       | Financial work may stop or fail safely. |
+| **Redis / cache**             | Holds temporary data, rate limits, sessions, or fast reads. | Screens can become slow or stale.       |
+| **Queue and workers**         | Run retryable work outside the request.                     | Transactions can remain pending.        |
+| **Wallet service / node**     | Watches chains and broadcasts transfers.                    | Deposits or withdrawals can delay.      |
+| **WebSocket / notifications** | Tells clients about updates.                                | The UI can lag behind the backend.      |
+
+### Why asynchronous work exists
+
+Some tasks take longer than a customer can wait. Examples include blockchain confirmations, email delivery, provider reviews, and order processing.
+
+```
+API saves safe state → emits event → worker performs work → worker records result
+```
+
+The API can respond quickly. The workflow still reaches a reliable final state later.
+
+### What to monitor 👀
+
+For every component, record:
+
+* **Health signal:** latency, error rate, queue depth, block height, or worker retries.
+* **Customer symptom:** delayed deposit, stale order, missing message, or failed request.
+* **Safe recovery:** retry, reconcile, fail closed, or escalate.
+
+{% hint style="warning" %}
+Never treat a queue retry as proof that no financial effect occurred. Check the durable record and idempotency key first.
+{% endhint %}
+
+### Secrets are not configuration notes
+
+Private keys, provider credentials, and sensitive KYC data require approved secret storage and role-limited access. They never belong in repositories, screenshots, or ordinary logs.

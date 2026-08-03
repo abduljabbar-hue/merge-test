@@ -45,3 +45,80 @@ A market defines a tradable pair, such as BTC/USDT. It differs from a currency o
 ### Continue learning
 
 Next, connect these concepts to [Wibeex](module-3-understanding-wibeex.md).
+
+### The exchange is a station 🚉
+
+Think of Wibeex as a secure station between the customer and many financial networks.
+
+```
+external wallet → Deposit → internal ledger → Spot → Withdrawal → external wallet
+                                  ↑
+                         Buy / Sell provider
+```
+
+The blockchain settles transfers across the station boundary. The internal ledger records what Wibeex owes each customer while assets are in custody.
+
+### Five journeys, five different jobs
+
+{% tabs %}
+{% tab title="Deposit 📥" %}
+The customer already owns crypto elsewhere.
+
+They send it to Wibeex. The chain confirms it. Wibeex credits the ledger.
+
+**Boundary:** external wallet → Wibeex.
+{% endtab %}
+
+{% tab title="Withdrawal 📤" %}
+The customer moves crypto outside Wibeex.
+
+Wibeex validates the request, locks funds, signs, broadcasts, and monitors the transfer.
+
+**Boundary:** Wibeex → external wallet.
+{% endtab %}
+
+{% tab title="Buy / Sell 💳" %}
+The customer converts between fiat and crypto through an on-ramp or off-ramp provider.
+
+The provider's payment status and Wibeex's asset status can complete at different times.
+{% endtab %}
+
+{% tab title="Spot ⚡" %}
+The customer exchanges balances already inside Wibeex.
+
+The matching workflow and ledger settle this internally. A blockchain transaction is not created for every trade.
+{% endtab %}
+
+{% tab title="Launchpad 🚀" %}
+The customer joins a configured token sale.
+
+Eligibility, commitments, allocation, refunds, and distribution follow campaign rules.
+{% endtab %}
+{% endtabs %}
+
+### Balance is not a wallet
+
+**Balance** means the amount Wibeex owes a customer in its internal ledger.\
+**Wallet** means custody infrastructure that holds or moves on-chain assets.
+
+One operational wallet can support many customer balances. Available funds can be spent now. Locked funds are reserved for an open order, pending withdrawal, or commitment.
+
+### Spot in one picture
+
+```
+Buy BTC/USDT
+    ↓
+Lock USDT
+    ↓
+Match with sell order
+    ↓
+Create trade and ledger entries
+    ↓
+Update balances, history, and order book
+```
+
+A market pairs a **base** asset with a **quote** asset. In `BTC/USDT`, BTC is the base asset. USDT prices it.
+
+{% hint style="info" %}
+A market order seeks immediate execution. A limit order sets the worst acceptable price and may remain open.
+{% endhint %}

@@ -48,3 +48,47 @@ After one week, a new engineer should be able to explain:
 {% hint style="info" %}
 Organize every topic around the question it answers. Feature names are useful entry points, but questions create understanding.
 {% endhint %}
+
+### Your first week 🗺️
+
+{% stepper %}
+{% step %}
+#### Day 1 — Learn the world
+
+Read [crypto](wibeex-engineering-academy/module-1-understanding-crypto.md), then [exchanges](wibeex-engineering-academy/module-2-understanding-exchanges.md).
+
+Draw this picture from memory:
+
+`blockchain → deposit → Wibeex ledger → spot trade → withdrawal → blockchain`
+{% endstep %}
+
+{% step %}
+#### Days 2–3 — Walk the customer stories
+
+Use staging to follow registration, KYC, Deposit, Withdrawal, Buy/Sell, Spot, and Launchpad.
+
+At every screen, ask: **What does the customer believe happened?**
+{% endstep %}
+
+{% step %}
+#### Day 4 — Follow the machinery
+
+Trace one customer action through the API, database, worker, provider, and notification.
+
+At every handoff, ask: **Who owns the truth now?**
+{% endstep %}
+
+{% step %}
+#### Day 5 — Make one safe change
+
+Choose a small supervised change. Test retries, duplicate events, permissions, and audit visibility.
+{% endstep %}
+{% endstepper %}
+
+### The golden question
+
+Before changing financial code, answer these three questions:
+
+1. **When does ownership change?**
+2. **Which system is authoritative?**
+3. **What prevents the change from happening twice?**

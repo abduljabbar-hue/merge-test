@@ -38,3 +38,41 @@ For every capability, answer:
 {% hint style="warning" %}
 Financial behavior must be documented from approved product rules. Do not infer limits, fees, eligibility, or compliance controls from code alone.
 {% endhint %}
+
+### The Wibeex promise 🤝
+
+Wibeex gives customers one place to access crypto. It combines identity checks, custody, markets, payment partners, and support.
+
+That convenience has a responsibility: every financial action needs clear rules, accurate records, and a safe recovery path.
+
+### A customer’s day at Wibeex
+
+```
+Create account → verify identity → fund account → use a product → view history
+```
+
+Each arrow has rules. A customer may need an approved country, verified identity, sufficient funds, or an enabled asset and network.
+
+### Shared language
+
+| Say this     | Meaning                                                           |
+| ------------ | ----------------------------------------------------------------- |
+| **Currency** | Wibeex’s product representation of an asset, such as BTC or USDT. |
+| **Market**   | A tradable pair, such as BTC/USDT.                                |
+| **Ledger**   | The authoritative internal record of debits and credits.          |
+| **Custody**  | Safeguarding and controlling assets or keys.                      |
+| **KYC**      | Identity verification that can control product access.            |
+
+### Why fintech feels different
+
+In e-commerce, an order can often be refunded. In an exchange, an on-chain transfer may be irreversible.
+
+Treat a balance change as a financial event, not a profile update. Keep an audit trail. Assume providers, chains, and queues can delay or retry.
+
+{% hint style="danger" %}
+Never “fix” a financial record by guessing. First identify the source of truth, approved procedure, and audit requirement.
+{% endhint %}
+
+### What must be verified locally
+
+This academy explains the shared model. Confirm current Wibeex limits, fees, supported countries, feature availability, providers, and approval rules with the approved product configuration and owners.
